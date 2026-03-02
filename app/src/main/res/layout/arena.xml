@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1C2020">
+
+    <!-- ============================================================ -->
+    <!-- RIGHT PANEL: All controls                                    -->
+    <!-- ============================================================ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/rightPanel"
+        android:layout_width="200dp"
+        android:layout_height="0dp"
+        android:background="#282A3A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Robot Status:"
+                android:textColor="@color/white" android:textSize="13sp" android:layout_marginTop="6dp"/>
+
+            <TextView android:id="@+id/statusWindowText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Ready"
+                android:textColor="#A62424" android:textSize="16sp" android:layout_marginBottom="4dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="4dp">
+                <TextView android:id="@+id/textView3" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text="(" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/x_tv" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text="0" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/comma" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text="," android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/y_tv" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text="0" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/textView7" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text=")" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/textView9" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text=" Dir:" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/dir_tv" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="@font/jockey_one_regular"
+                    android:text="N" android:textColor="@color/white" android:textSize="15sp"/>
+            </LinearLayout>
+
+            <Chronometer android:id="@+id/IRTimer"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/white" android:textSize="20sp"
+                android:gravity="center" android:layout_marginTop="4dp"/>
+
+            <Button android:id="@+id/timerButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:backgroundTint="#dc4048" android:fontFamily="@font/jockey_one_regular"
+                android:text="Stop Timer" android:textColor="#ffffff"
+                android:textSize="13sp" android:layout_marginTop="4dp" android:layout_marginBottom="8dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#444444" android:layout_marginBottom="8dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Direction Controls:"
+                android:textColor="@color/white" android:textSize="12sp" android:layout_marginBottom="2dp"/>
+
+            <ImageButton android:id="@+id/forwardButton"
+                android:layout_width="55dp" android:layout_height="50dp"
+                android:background="@null" android:src="@drawable/move_arrow_up"
+                android:layout_gravity="center_horizontal"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center">
+                <ImageButton android:id="@+id/leftButton"
+                    android:layout_width="55dp" android:layout_height="50dp"
+                    android:background="@null" android:src="@drawable/move_arrow_left"/>
+                <View android:layout_width="35dp" android:layout_height="50dp"/>
+                <ImageButton android:id="@+id/rightButton"
+                    android:layout_width="55dp" android:layout_height="50dp"
+                    android:background="@null" android:src="@drawable/move_arrow_right"/>
+            </LinearLayout>
+
+            <ImageButton android:id="@+id/reverseButton"
+                android:layout_width="55dp" android:layout_height="50dp"
+                android:background="@null" android:src="@drawable/move_arrow_down"
+                android:layout_gravity="center_horizontal" android:layout_marginBottom="8dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#444444" android:layout_marginBottom="8dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Map Controls:"
+                android:textColor="@color/white" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <Button android:id="@+id/setButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#FFA500" android:fontFamily="@font/jockey_one_regular"
+                    android:text="Set" android:textColor="#FFFFFF" android:textSize="12sp"
+                    android:layout_marginEnd="4dp"/>
+                <Button android:id="@+id/resetButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#dc4048" android:fontFamily="@font/jockey_one_regular"
+                    android:text="Reset" android:textColor="#FFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#444444" android:layout_marginBottom="8dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Command Controls:"
+                android:textColor="@color/white" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <Button android:id="@+id/IRButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#A62424" android:fontFamily="@font/jockey_one_regular"
+                    android:text="IR" android:textColor="#FFFFFF" android:textSize="12sp"
+                    android:layout_marginEnd="4dp"/>
+                <Button android:id="@+id/SPBtn"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#A62424" android:fontFamily="@font/jockey_one_regular"
+                    android:text="SP" android:textColor="#FFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#444444" android:layout_marginBottom="8dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/jockey_one_regular" android:text="Preset Controls:"
+                android:textColor="@color/white" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <Button android:id="@+id/preset1Button"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#000000" android:fontFamily="@font/jockey_one_regular"
+                    android:text="Load" android:textColor="#FFFFFF" android:textSize="12sp"
+                    android:layout_marginEnd="4dp"/>
+                <Button android:id="@+id/saveButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#000000" android:fontFamily="@font/jockey_one_regular"
+                    android:text="Save" android:textColor="#FFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============================================================ -->
+    <!-- LEFT AREA                                                     -->
+    <!-- Grid is constrained to a square using dimensionRatio         -->
+    <!-- Obstacles tray sits directly below                           -->
+    <!-- ============================================================ -->
+
+    <!-- Grid container: square, anchored to top of left area -->
+    <FrameLayout
+        android:id="@+id/gridContainer"
+        android:layout_width="700px"
+        android:layout_height="735px"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.example.mdp.CanvasGrid
+            android:id="@+id/grid"
+            android:layout_width="700px"
+            android:layout_height="700px"
+            android:backgroundTint="#FFFFFF"/>
+
+        <ImageView
+            android:id="@+id/car"
+            android:layout_width="33dp"
+            android:layout_height="35dp"
+            android:layout_gravity="top|start"
+            app:srcCompat="@drawable/car" />
+
+        <!-- Obstacles: Java positions these at bottom of gridContainer -->
+        <!-- Obstacles: same coordinate space as grid. Java places them at y=700 (tray strip) -->
+        <ImageView android:id="@+id/obstacle1"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_1_n"/>
+        <ImageView android:id="@+id/obstacle2"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_2_n"/>
+        <ImageView android:id="@+id/obstacle3"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_3_n"/>
+        <ImageView android:id="@+id/obstacle4"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_4_n"/>
+        <ImageView android:id="@+id/obstacle5"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_5_n"/>
+        <ImageView android:id="@+id/obstacle6"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_6_n"/>
+        <ImageView android:id="@+id/obstacle7"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_7_n"/>
+        <ImageView android:id="@+id/obstacle8"
+            android:layout_width="35px" android:layout_height="35px"
+            app:srcCompat="@drawable/obstacle_8_n"/>
+
+    </FrameLayout>
+
+    <!-- Obstacle tray: sits directly below grid, holds draggable obstacles -->
+    <!-- gridContainer is 700px tall; this tray is a SEPARATE view below it -->
+    <!-- Obstacles are placed here as ImageViews; drag them up onto the grid -->
+    <FrameLayout
+        android:id="@+id/snapshotBar"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:background="#282A3A"
+        app:layout_constraintTop_toBottomOf="@+id/gridContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/rightPanel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0">
+
+        <!-- Camera / Snapshots label pinned to right side -->
+        <LinearLayout
+            android:id="@+id/snapshotToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_gravity="end|center_vertical"
+            android:paddingEnd="8dp"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_baseline_camera_alt_24"
+                android:layout_marginEnd="4dp"/>
+            <TextView
+                android:id="@+id/snapshotLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Snapshots ▲"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:fontFamily="@font/jockey_one_regular"/>
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Snapshots panel: hidden by default, shown when snapshotBar is tapped -->
+    <LinearLayout
+        android:id="@+id/snapshotPanel"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:orientation="vertical"
+        android:background="#282A3A"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/snapshotBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/rightPanel">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="---- Snapshots ----"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:padding="6dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recylerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
