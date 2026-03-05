@@ -170,61 +170,62 @@
     <!-- Grid container: square, anchored to top of left area -->
     <FrameLayout
         android:id="@+id/gridContainer"
-        android:layout_width="700px"
-        android:layout_height="735px"
+        android:layout_width="520px"
+        android:layout_height="546px"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.example.mdp.CanvasGrid
             android:id="@+id/grid"
-            android:layout_width="700px"
-            android:layout_height="700px"
+            android:layout_width="520px"
+            android:layout_height="520px"
             android:backgroundTint="#FFFFFF"/>
 
         <ImageView
             android:id="@+id/car"
-            android:layout_width="33dp"
-            android:layout_height="35dp"
+            android:layout_width="26px"
+            android:layout_height="26px"
             android:layout_gravity="top|start"
             app:srcCompat="@drawable/car" />
 
         <!-- Obstacles: Java positions these at bottom of gridContainer -->
         <!-- Obstacles: same coordinate space as grid. Java places them at y=700 (tray strip) -->
         <ImageView android:id="@+id/obstacle1"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_1_n"/>
         <ImageView android:id="@+id/obstacle2"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_2_n"/>
         <ImageView android:id="@+id/obstacle3"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_3_n"/>
         <ImageView android:id="@+id/obstacle4"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_4_n"/>
         <ImageView android:id="@+id/obstacle5"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_5_n"/>
         <ImageView android:id="@+id/obstacle6"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_6_n"/>
         <ImageView android:id="@+id/obstacle7"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_7_n"/>
         <ImageView android:id="@+id/obstacle8"
-            android:layout_width="35px" android:layout_height="35px"
+            android:layout_width="26px" android:layout_height="26px"
             app:srcCompat="@drawable/obstacle_8_n"/>
 
     </FrameLayout>
 
     <!-- Obstacle tray: sits directly below grid, holds draggable obstacles -->
-    <!-- gridContainer is 700px tall; this tray is a SEPARATE view below it -->
+    <!-- gridContainer is 560px grid + 28px tray strip = 588px total -->
     <!-- Obstacles are placed here as ImageViews; drag them up onto the grid -->
     <FrameLayout
         android:id="@+id/snapshotBar"
         android:layout_width="0dp"
         android:layout_height="44dp"
         android:background="#282A3A"
+        android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@+id/gridContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/rightPanel"

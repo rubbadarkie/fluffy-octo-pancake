@@ -10,8 +10,8 @@ import android.view.View;
 public class CanvasGrid extends View {
     private static final int noOfCols = 20;
     private static final int noOfRows = 20;
-    private static final int cellWidth = 35;
-    private static final int cellHeight = 35;
+    private static final int cellWidth = 26;
+    private static final int cellHeight = 26;
 
     private static final Paint greenPaint = new Paint();
     private static final Paint blackPaint = new Paint();

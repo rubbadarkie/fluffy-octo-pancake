@@ -35,6 +35,7 @@ import java.util.concurrent.TimeUnit;
 //newly imported
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.view.ViewGroup;
 
 public class Arena extends AppCompatActivity {
@@ -46,40 +47,40 @@ public class Arena extends AppCompatActivity {
         SharedPreferences sharedPreferences = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
-        editor.putFloat("obs1X", findViewById(R.id.obstacle1).getTranslationX());
-        editor.putFloat("obs1Y", findViewById(R.id.obstacle1).getTranslationY());
+        editor.putFloat("obs1X", obstacle1.getX());
+        editor.putFloat("obs1Y", obstacle1.getY());
         editor.putFloat("obs1Rotation", findViewById(R.id.obstacle1).getRotation());
 
-        editor.putFloat("obs2X", findViewById(R.id.obstacle2).getTranslationX());
-        editor.putFloat("obs2Y", findViewById(R.id.obstacle2).getTranslationY());
+        editor.putFloat("obs2X", obstacle2.getX());
+        editor.putFloat("obs2Y", obstacle2.getY());
         editor.putFloat("obs2Rotation", findViewById(R.id.obstacle2).getRotation());
 
-        editor.putFloat("obs3X", findViewById(R.id.obstacle3).getTranslationX());
-        editor.putFloat("obs3Y", findViewById(R.id.obstacle3).getTranslationY());
+        editor.putFloat("obs3X", obstacle3.getX());
+        editor.putFloat("obs3Y", obstacle3.getY());
         editor.putFloat("obs3Rotation", findViewById(R.id.obstacle3).getRotation());
 
-        editor.putFloat("obs4X", findViewById(R.id.obstacle4).getTranslationX());
-        editor.putFloat("obs4Y", findViewById(R.id.obstacle4).getTranslationY());
+        editor.putFloat("obs4X", obstacle4.getX());
+        editor.putFloat("obs4Y", obstacle4.getY());
         editor.putFloat("obs4Rotation", findViewById(R.id.obstacle4).getRotation());
 
-        editor.putFloat("obs5X", findViewById(R.id.obstacle5).getTranslationX());
-        editor.putFloat("obs5Y", findViewById(R.id.obstacle5).getTranslationY());
+        editor.putFloat("obs5X", obstacle5.getX());
+        editor.putFloat("obs5Y", obstacle5.getY());
         editor.putFloat("obs5Rotation", findViewById(R.id.obstacle5).getRotation());
 
-        editor.putFloat("obs6X", findViewById(R.id.obstacle6).getTranslationX());
-        editor.putFloat("obs6Y", findViewById(R.id.obstacle6).getTranslationY());
+        editor.putFloat("obs6X", obstacle6.getX());
+        editor.putFloat("obs6Y", obstacle6.getY());
         editor.putFloat("obs6Rotation", findViewById(R.id.obstacle6).getRotation());
 
-        editor.putFloat("obs7X", findViewById(R.id.obstacle7).getTranslationX());
-        editor.putFloat("obs7Y", findViewById(R.id.obstacle7).getTranslationY());
+        editor.putFloat("obs7X", obstacle7.getX());
+        editor.putFloat("obs7Y", obstacle7.getY());
         editor.putFloat("obs7Rotation", findViewById(R.id.obstacle7).getRotation());
 
-        editor.putFloat("obs8X", findViewById(R.id.obstacle8).getTranslationX());
-        editor.putFloat("obs8Y", findViewById(R.id.obstacle8).getTranslationY());
+        editor.putFloat("obs8X", obstacle8.getX());
+        editor.putFloat("obs8Y", obstacle8.getY());
         editor.putFloat("obs8Rotation", findViewById(R.id.obstacle8).getRotation());
 
-        editor.putFloat("carX", findViewById(R.id.car).getTranslationX());
-        editor.putFloat("carY", findViewById(R.id.car).getTranslationY());
+        editor.putFloat("carX", car.getX());
+        editor.putFloat("carY", car.getY());
         editor.putFloat("carRotation", findViewById(R.id.car).getRotation());
 
         int x = (int) car.getX() / SNAP_GRID_INTERVAL;
@@ -135,15 +136,15 @@ public class Arena extends AppCompatActivity {
         Log.d(TAG, "obs1X: " + Float.toString(sharedPreferences.getFloat("obs1X", 0.0f)));
     }
 
-    private int SNAP_GRID_INTERVAL = 35;;
+    private static final int SNAP_GRID_INTERVAL = 26;
     private static final int ANIMATOR_DURATION = 1000;
 
     /*
      * start from (1,1)
      * NOTE: remember to invert y
      */
-    private final int INITIAL_X = 1 * SNAP_GRID_INTERVAL; // col 1 -> x=35
-    private final int INITIAL_Y = 18 * SNAP_GRID_INTERVAL; // row 1 from bottom -> screenRow 18 -> y=630
+    private final int INITIAL_X = 1 * SNAP_GRID_INTERVAL; // col 1 -> x=26
+    private final int INITIAL_Y = 18 * SNAP_GRID_INTERVAL; // row 1 from bottom -> screenRow 18 -> y=468
 
     private boolean cansetobstacles = false;
     private String curMode = "IDLE";
@@ -194,7 +195,7 @@ public class Arena extends AppCompatActivity {
      * Initializes obstacles and setup listeners
      */
     private void initialiseObstacles() {
-        gridContainer = findViewById(R.id.gridContainer); // ← ADD THIS FIRST
+        gridContainer = findViewById(R.id.gridContainer);
 
         obstacle1 = findViewById(R.id.obstacle1);
         obstacle2 = findViewById(R.id.obstacle2);
@@ -218,198 +219,67 @@ public class Arena extends AppCompatActivity {
             }
         };
 
-        obstacle1.setOnClickListener(view -> {
-            obstacle1.setRotation((obstacle1.getRotation() + 90) % 360);
-            int orientation = (int) obstacle1.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle1.setImageResource(Helper.resources.get("o1n"));
-                    break;
-                case 1:
-                    obstacle1.setImageResource(Helper.resources.get("o1e"));
-                    break;
-                case 2:
-                    obstacle1.setImageResource(Helper.resources.get("o1s"));
-                    break;
-                case 3:
-                    obstacle1.setImageResource(Helper.resources.get("o1w"));
-                    break;
-            }
-        });
-
-        obstacle2.setOnClickListener(view -> {
-            obstacle2.setRotation((obstacle2.getRotation() + 90) % 360);
-            int orientation = (int) obstacle2.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle2.setImageResource(Helper.resources.get("o2n"));
-                    break;
-                case 1:
-                    obstacle2.setImageResource(Helper.resources.get("o2e"));
-                    break;
-                case 2:
-                    obstacle2.setImageResource(Helper.resources.get("o2s"));
-                    break;
-                case 3:
-                    obstacle2.setImageResource(Helper.resources.get("o2w"));
-                    break;
-            }
-        });
-
-        obstacle3.setOnClickListener(view -> {
-            obstacle3.setRotation((obstacle3.getRotation() + 90) % 360);
-            int orientation = (int) obstacle3.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle3.setImageResource(Helper.resources.get("o3n"));
-                    break;
-                case 1:
-                    obstacle3.setImageResource(Helper.resources.get("o3e"));
-                    break;
-                case 2:
-                    obstacle3.setImageResource(Helper.resources.get("o3s"));
-                    break;
-                case 3:
-                    obstacle3.setImageResource(Helper.resources.get("o3w"));
-                    break;
-            }
-        });
-
-        obstacle4.setOnClickListener(view -> {
-            obstacle4.setRotation((obstacle4.getRotation() + 90) % 360);
-            int orientation = (int) obstacle4.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle4.setImageResource(Helper.resources.get("o4n"));
-                    break;
-                case 1:
-                    obstacle4.setImageResource(Helper.resources.get("o4e"));
-                    break;
-                case 2:
-                    obstacle4.setImageResource(Helper.resources.get("o4s"));
-                    break;
-                case 3:
-                    obstacle4.setImageResource(Helper.resources.get("o4w"));
-                    break;
-            }
-        });
-
-        obstacle5.setOnClickListener(view -> {
-            obstacle5.setRotation((obstacle5.getRotation() + 90) % 360);
-            int orientation = (int) obstacle5.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle5.setImageResource(Helper.resources.get("o5n"));
-                    break;
-                case 1:
-                    obstacle5.setImageResource(Helper.resources.get("o5e"));
-                    break;
-                case 2:
-                    obstacle5.setImageResource(Helper.resources.get("o5s"));
-                    break;
-                case 3:
-                    obstacle5.setImageResource(Helper.resources.get("o5w"));
-                    break;
-            }
-        });
-
-        obstacle6.setOnClickListener(view -> {
-            obstacle6.setRotation((obstacle6.getRotation() + 90) % 360);
-            int orientation = (int) obstacle6.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle6.setImageResource(Helper.resources.get("o6n"));
-                    break;
-                case 1:
-                    obstacle6.setImageResource(Helper.resources.get("o6e"));
-                    break;
-                case 2:
-                    obstacle6.setImageResource(Helper.resources.get("o6s"));
-                    break;
-                case 3:
-                    obstacle6.setImageResource(Helper.resources.get("o6w"));
-                    break;
-            }
-        });
-
-        obstacle7.setOnClickListener(view -> {
-            obstacle7.setRotation((obstacle7.getRotation() + 90) % 360);
-            int orientation = (int) obstacle7.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle7.setImageResource(Helper.resources.get("o7n"));
-                    break;
-                case 1:
-                    obstacle7.setImageResource(Helper.resources.get("o7e"));
-                    break;
-                case 2:
-                    obstacle7.setImageResource(Helper.resources.get("o7s"));
-                    break;
-                case 3:
-                    obstacle7.setImageResource(Helper.resources.get("o7w"));
-                    break;
-            }
-        });
 
 
 
-        obstacle8.setOnClickListener(view -> {
-            obstacle8.setRotation((obstacle8.getRotation() + 90) % 360);
-            int orientation = (int) obstacle8.getRotation();
-            switch (((orientation / 90) % 4 + 4) % 4) {
-                case 0:
-                    obstacle8.setImageResource(Helper.resources.get("o8n"));
-                    break;
-                case 1:
-                    obstacle8.setImageResource(Helper.resources.get("o8e"));
-                    break;
-                case 2:
-                    obstacle8.setImageResource(Helper.resources.get("o8s"));
-                    break;
-                case 3:
-                    obstacle8.setImageResource(Helper.resources.get("o8w"));
-                    break;
-            }
 
-        });
+
+
+
+
+
 
         obstacle1.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle1.getRotation();
-                        obstacle1.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle1.getX();
+                        downObsY = obstacle1.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle1.setX(obstacle1.getX() + dx);
-                        obstacle1.setY(obstacle1.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle1.setX(newX);
+                            obstacle1.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle1.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle1.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        Log.d(TAG, "obstacle1 is at " + snapToX + "," + snapToY);
-                        obstacle1.setX(snapToX);
-                        obstacle1.setY(snapToY);
-                        obstacle1.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle1.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle1.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle1.setX(snapX);
+                            obstacle1.setY(snapY);
+                        } else {
+                            float newRot = (obstacle1.getRotation() + 90) % 360;
+                            obstacle1.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle1.setImageResource(Helper.resources.get("o1n")); break;
+                                case 1: obstacle1.setImageResource(Helper.resources.get("o1e")); break;
+                                case 2: obstacle1.setImageResource(Helper.resources.get("o1s")); break;
+                                case 3: obstacle1.setImageResource(Helper.resources.get("o1w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -417,42 +287,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle2.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle2.getRotation();
-                        obstacle2.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle2.getX();
+                        downObsY = obstacle2.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle2.setX(obstacle2.getX() + dx);
-                        obstacle2.setY(obstacle2.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle2.setX(newX);
+                            obstacle2.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle2.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle2.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle2 is at " + snapToX + "," + snapToY);
-                        obstacle2.setX(snapToX);
-                        obstacle2.setY(snapToY);
-                        obstacle2.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle2.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle2.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle2.setX(snapX);
+                            obstacle2.setY(snapY);
+                        } else {
+                            float newRot = (obstacle2.getRotation() + 90) % 360;
+                            obstacle2.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle2.setImageResource(Helper.resources.get("o2n")); break;
+                                case 1: obstacle2.setImageResource(Helper.resources.get("o2e")); break;
+                                case 2: obstacle2.setImageResource(Helper.resources.get("o2s")); break;
+                                case 3: obstacle2.setImageResource(Helper.resources.get("o2w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -460,42 +344,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle3.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle3.getRotation();
-                        obstacle3.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle3.getX();
+                        downObsY = obstacle3.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle3.setX(obstacle3.getX() + dx);
-                        obstacle3.setY(obstacle3.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle3.setX(newX);
+                            obstacle3.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle3.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle3.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle3 is at " + snapToX + "," + snapToY);
-                        obstacle3.setX(snapToX);
-                        obstacle3.setY(snapToY);
-                        obstacle3.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle3.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle3.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle3.setX(snapX);
+                            obstacle3.setY(snapY);
+                        } else {
+                            float newRot = (obstacle3.getRotation() + 90) % 360;
+                            obstacle3.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle3.setImageResource(Helper.resources.get("o3n")); break;
+                                case 1: obstacle3.setImageResource(Helper.resources.get("o3e")); break;
+                                case 2: obstacle3.setImageResource(Helper.resources.get("o3s")); break;
+                                case 3: obstacle3.setImageResource(Helper.resources.get("o3w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -503,42 +401,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle4.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle4.getRotation();
-                        obstacle4.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle4.getX();
+                        downObsY = obstacle4.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle4.setX(obstacle4.getX() + dx);
-                        obstacle4.setY(obstacle4.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle4.setX(newX);
+                            obstacle4.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle4.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle4.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle4 is at " + snapToX + "," + snapToY);
-                        obstacle4.setX(snapToX);
-                        obstacle4.setY(snapToY);
-                        obstacle4.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle4.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle4.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle4.setX(snapX);
+                            obstacle4.setY(snapY);
+                        } else {
+                            float newRot = (obstacle4.getRotation() + 90) % 360;
+                            obstacle4.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle4.setImageResource(Helper.resources.get("o4n")); break;
+                                case 1: obstacle4.setImageResource(Helper.resources.get("o4e")); break;
+                                case 2: obstacle4.setImageResource(Helper.resources.get("o4s")); break;
+                                case 3: obstacle4.setImageResource(Helper.resources.get("o4w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -546,42 +458,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle5.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle5.getRotation();
-                        obstacle5.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle5.getX();
+                        downObsY = obstacle5.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle5.setX(obstacle5.getX() + dx);
-                        obstacle5.setY(obstacle5.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle5.setX(newX);
+                            obstacle5.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle5.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle5.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle5 is at " + snapToX + "," + snapToY);
-                        obstacle5.setX(snapToX);
-                        obstacle5.setY(snapToY);
-                        obstacle5.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle5.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle5.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle5.setX(snapX);
+                            obstacle5.setY(snapY);
+                        } else {
+                            float newRot = (obstacle5.getRotation() + 90) % 360;
+                            obstacle5.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle5.setImageResource(Helper.resources.get("o5n")); break;
+                                case 1: obstacle5.setImageResource(Helper.resources.get("o5e")); break;
+                                case 2: obstacle5.setImageResource(Helper.resources.get("o5s")); break;
+                                case 3: obstacle5.setImageResource(Helper.resources.get("o5w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -589,42 +515,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle6.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle6.getRotation();
-                        obstacle6.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle6.getX();
+                        downObsY = obstacle6.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle6.setX(obstacle6.getX() + dx);
-                        obstacle6.setY(obstacle6.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle6.setX(newX);
+                            obstacle6.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle6.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle6.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle6 is at " + snapToX + "," + snapToY);
-                        obstacle6.setX(snapToX);
-                        obstacle6.setY(snapToY);
-                        obstacle6.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle6.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle6.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle6.setX(snapX);
+                            obstacle6.setY(snapY);
+                        } else {
+                            float newRot = (obstacle6.getRotation() + 90) % 360;
+                            obstacle6.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle6.setImageResource(Helper.resources.get("o6n")); break;
+                                case 1: obstacle6.setImageResource(Helper.resources.get("o6e")); break;
+                                case 2: obstacle6.setImageResource(Helper.resources.get("o6s")); break;
+                                case 3: obstacle6.setImageResource(Helper.resources.get("o6w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -632,42 +572,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle7.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle7.getRotation();
-                        obstacle7.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle7.getX();
+                        downObsY = obstacle7.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle7.setX(obstacle7.getX() + dx);
-                        obstacle7.setY(obstacle7.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle7.setX(newX);
+                            obstacle7.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle7.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle7.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle7 is at " + snapToX + "," + snapToY);
-                        obstacle7.setX(snapToX);
-                        obstacle7.setY(snapToY);
-                        obstacle7.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle7.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle7.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle7.setX(snapX);
+                            obstacle7.setY(snapY);
+                        } else {
+                            float newRot = (obstacle7.getRotation() + 90) % 360;
+                            obstacle7.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle7.setImageResource(Helper.resources.get("o7n")); break;
+                                case 1: obstacle7.setImageResource(Helper.resources.get("o7e")); break;
+                                case 2: obstacle7.setImageResource(Helper.resources.get("o7s")); break;
+                                case 3: obstacle7.setImageResource(Helper.resources.get("o7w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -675,42 +629,56 @@ public class Arena extends AppCompatActivity {
         });
 
         obstacle8.setOnTouchListener(new View.OnTouchListener() {
-            int x = 0;
-            int y = 0;
-            int dx = 0;
-            int dy = 0;
-            int orientation;
-
+            float downParentX, downParentY;
+            float downObsX, downObsY;
+            boolean hasMoved;
+            int[] gridOffset = new int[2];
             @Override
             public boolean onTouch(View v, MotionEvent event) {
-                if (!cansetobstacles) {
-                    return false;
-                }
+                if (!cansetobstacles) return false;
+                // Get gridContainer's position on screen to convert raw coords
+                gridContainer.getLocationOnScreen(gridOffset);
+                float parentX = event.getRawX() - gridOffset[0];
+                float parentY = event.getRawY() - gridOffset[1];
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        x = (int) event.getX();
-                        y = (int) event.getY();
-                        orientation = (int) obstacle8.getRotation();
-                        obstacle8.setRotation(0);
+                        downParentX = parentX;
+                        downParentY = parentY;
+                        downObsX = obstacle8.getX();
+                        downObsY = obstacle8.getY();
+                        hasMoved = false;
+                        v.getParent().requestDisallowInterceptTouchEvent(true);
                         break;
                     case MotionEvent.ACTION_MOVE:
-                        dx = (int) event.getX() - x;
-                        dy = (int) event.getY() - y;
-
-                        obstacle8.setX(obstacle8.getX() + dx);
-                        obstacle8.setY(obstacle8.getY() + dy);
+                        float newX = downObsX + (parentX - downParentX);
+                        float newY = downObsY + (parentY - downParentY);
+                        if (Math.abs(newX - downObsX) > 6 || Math.abs(newY - downObsY) > 6) {
+                            hasMoved = true;
+                        }
+                        if (hasMoved) {
+                            obstacle8.setX(newX);
+                            obstacle8.setY(newY);
+                        }
                         break;
                     case MotionEvent.ACTION_UP:
-                        int snapToX = ((int) ((obstacle8.getX() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        int snapToY = ((int) ((obstacle8.getY() + SNAP_GRID_INTERVAL / 2) / SNAP_GRID_INTERVAL))
-                                * SNAP_GRID_INTERVAL;
-                        // Log.d(TAG, "obstacle8 is at " + snapToX + "," + snapToY);
-                        obstacle8.setX(snapToX);
-                        obstacle8.setY(snapToY);
-                        obstacle8.setRotation(orientation % 360);
-                        break;
-                    default:
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        if (hasMoved) {
+                            int snapX = Math.round(obstacle8.getX() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            int snapY = Math.round(obstacle8.getY() / SNAP_GRID_INTERVAL) * SNAP_GRID_INTERVAL;
+                            snapX = Math.max(0, Math.min(snapX, 19 * SNAP_GRID_INTERVAL));
+                            snapY = Math.max(0, Math.min(snapY, 19 * SNAP_GRID_INTERVAL));
+                            obstacle8.setX(snapX);
+                            obstacle8.setY(snapY);
+                        } else {
+                            float newRot = (obstacle8.getRotation() + 90) % 360;
+                            obstacle8.setRotation(newRot);
+                            switch (((int)(newRot / 90) % 4 + 4) % 4) {
+                                case 0: obstacle8.setImageResource(Helper.resources.get("o8n")); break;
+                                case 1: obstacle8.setImageResource(Helper.resources.get("o8e")); break;
+                                case 2: obstacle8.setImageResource(Helper.resources.get("o8s")); break;
+                                case 3: obstacle8.setImageResource(Helper.resources.get("o8w")); break;
+                            }
+                        }
                         break;
                 }
                 return true;
@@ -837,9 +805,21 @@ public class Arena extends AppCompatActivity {
         IRButton.setOnClickListener(view -> beginIRTask());
         SPButton.setOnClickListener(view -> beginSPTask());
         resetButton.setOnClickListener(view -> setResetButton());
-        preset1Button.setOnClickListener(view -> setPreset1Button());
+        preset1Button.setOnClickListener(view -> {
+            SharedPreferences sp = getSharedPreferences(SHARED_PREFS, MODE_PRIVATE);
+            if (sp.contains("obs1X")) {
+                loaddata();
+                Toast.makeText(Arena.this, "Saved arrangement loaded!", Toast.LENGTH_SHORT).show();
+            } else {
+                setPreset1Button();
+            }
+        });
         setButton.setOnClickListener(view -> toggleSetMode());
-        saveButton.setOnClickListener(view -> sendObstacles());
+        saveButton.setOnClickListener(view -> {
+            savesdata();
+            sendObstacles();
+            Toast.makeText(Arena.this, "Arrangement saved!", Toast.LENGTH_SHORT).show();
+        });
         timerButton.setOnClickListener(view -> stopTimerButton());
 
 
@@ -873,19 +853,14 @@ public class Arena extends AppCompatActivity {
      * ======================
      */
     private void repositionObstaclesToTray() {
-        // gridContainer is 735px: 700px grid (CanvasGrid fixed size) + 35px tray strip
-        // Obstacles at y=700 sit in the 35px strip below the grid - no overlap
-        // Same coordinate space as grid so drag/snap works correctly
-        int cell = SNAP_GRID_INTERVAL; // 35px
-
+        // gridContainer = 546px tall: 520px grid (20 rows x 26px) + 26px tray strip
+        int cell = SNAP_GRID_INTERVAL;           // 26px
+        int trayY = 20 * cell;                   // 520px — sits in the 26px strip below grid
+        int spacing = cell * 2;                  // 52px between obstacles
         for (int i = 1; i <= 8; i++) {
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(cell, cell);
             obstacles.get(i).setLayoutParams(params);
         }
-
-        int trayY = 20 * cell; // 700px = bottom of grid, inside 735px container
-        int spacing = cell * 2; // 70px apart
-
         obstacle1.setX(0 * spacing); obstacle1.setY(trayY);
         obstacle2.setX(1 * spacing); obstacle2.setY(trayY);
         obstacle3.setX(2 * spacing); obstacle3.setY(trayY);
@@ -2320,8 +2295,8 @@ public class Arena extends AppCompatActivity {
                 Log.d(TAG, "Obstacle preset length is " + obstaclesPreset.length);
                 Log.d(TAG, "obstacle " + obstaclenum + " data is " + Arrays.toString(obsdata));
 
-                obstacles.get(obstaclenum).setX(Integer.parseInt(obsdata[0]) * 40);
-                obstacles.get(obstaclenum).setY(Integer.parseInt(obsdata[1]) * 40);
+                obstacles.get(obstaclenum).setX(Integer.parseInt(obsdata[0]) * SNAP_GRID_INTERVAL);
+                obstacles.get(obstaclenum).setY(Integer.parseInt(obsdata[1]) * SNAP_GRID_INTERVAL);
                 switch (obsdata[2]) {
                     case ("N"):
                         obstacles.get(obstaclenum).setRotation(0);
